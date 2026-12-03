@@ -1,0 +1,234 @@
+.scrapbook .s13 {
+  grid-area: 27 / 1 / span 5 / span 2;
+}
+
+.scrapbook .s14 {
+  grid-area: 32 / 1 / span 4 / span 2;
+}
+
+.scrapbook .s15 {
+  grid-area: 36 / 1 / span 5;
+}
+
+.scrapbook .s16 {
+  grid-area: 36 / 2 / span 5;
+}
+
+.scrapbook .s17 {
+  grid-area: 41 / 1 / span 6 / span 2;
+}
+
+.scrapbook .s13 img,
+.scrapbook .s14 img,
+.scrapbook .s15 img,
+.scrapbook .s16 img,
+.scrapbook .s17 img {
+  object-fit: contain;
+  background: #f6ead6;
+}
+
+@media (min-width: 768px) {
+  .scrapbook .s13 {
+    grid-area: 16 / 1 / span 4;
+  }
+
+  .scrapbook .s14 {
+    grid-area: 16 / 2 / span 4;
+  }
+
+  .scrapbook .s15 {
+    grid-area: 16 / 3 / span 4 / span 2;
+  }
+
+  .scrapbook .s16 {
+    grid-area: 20 / 1 / span 4 / span 2;
+  }
+
+  .scrapbook .s17 {
+    grid-area: 20 / 3 / span 4 / span 2;
+  }
+}
+
+.birthday-music {
+  position: fixed;
+  z-index: 1000;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: min(18.5rem, calc(100vw - 2rem));
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgb(214 183 121 / 55%);
+  border-radius: 999px;
+  color: #1d2e48;
+  background: rgb(255 252 245 / 94%);
+  box-shadow: 0 12px 36px rgb(29 46 72 / 18%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: "Figtree Variable", "Figtree", sans-serif;
+}
+
+.birthday-music.is-lightbox-open {
+  display: none !important;
+}
+
+.music-mark {
+  position: relative;
+  display: grid;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  color: #34507a;
+  background: #e3f3fd;
+  font-size: 1.25rem;
+}
+
+.music-mark::after {
+  position: absolute;
+  right: 0.44rem;
+  bottom: 0.44rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border: 2px solid #fffaf0;
+  border-radius: 50%;
+  background: #d6b779;
+  content: "";
+}
+
+.music-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.08rem;
+}
+
+.music-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.music-status {
+  overflow: hidden;
+  color: #52637e;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 0.8rem;
+  margin-left: 0.08rem;
+}
+
+.music-bars i {
+  width: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #a8864a;
+}
+
+.birthday-music.is-playing .music-bars i {
+  animation: music-wave 0.72s ease-in-out infinite alternate;
+}
+
+.birthday-music.is-playing .music-bars i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.birthday-music.is-playing .music-bars i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.birthday-music button {
+  display: grid;
+  flex: 0 0 2.35rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid rgb(52 80 122 / 14%);
+  border-radius: 50%;
+  color: #263b59;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.birthday-music button:hover {
+  transform: translateY(-1px);
+  background: #e3f3fd;
+}
+
+.birthday-music button:focus-visible {
+  outline: 3px solid #a8864a;
+  outline-offset: 3px;
+}
+
+.birthday-music button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.music-toggle {
+  color: #fff !important;
+  background: #34507a !important;
+}
+
+.music-toggle:hover {
+  background: #263b59 !important;
+}
+
+.music-toggle svg[data-icon="pause"] {
+  display: none;
+}
+
+.birthday-music.is-playing .music-toggle svg[data-icon="play"] {
+  display: none;
+}
+
+.birthday-music.is-playing .music-toggle svg[data-icon="pause"] {
+  display: block;
+}
+
+.music-mute svg[data-icon="muted"] {
+  display: none;
+}
+
+.music-mute[aria-pressed="true"] svg[data-icon="volume"] {
+  display: none;
+}
+
+.music-mute[aria-pressed="true"] svg[data-icon="muted"] {
+  display: block;
+}
+
+@keyframes music-wave {
+  from {
+    height: 3px;
+  }
+
+  to {
+    height: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-music *,
+  .birthday-music *::before,
+  .birthday-music *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
