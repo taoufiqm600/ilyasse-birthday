@@ -19,6 +19,14 @@ in [`public/audio/README.txt`](./public/audio/README.txt) to add
 
 This ZIP contains the production build, not the original framework source or a `package.json`. No project dependencies need to be installed to host it, and there is no npm build command. Serve the project root with a static web server; in VS Code, the Live Server extension is one option.
 
+## Deploy with Vercel
+
+The root `vercel.json` explicitly selects the repository root as the static
+output directory. This is important because `public/` only contains optional
+audio instructions; the website's `index.html`, assets, and photos are at the
+repository root. Connect the repository to Vercel and deploy the `main`
+branch without adding a build or install command.
+
 ## Deploy with GitHub Pages
 
 1. Push the contents of this folder to the repository's `main` branch.
